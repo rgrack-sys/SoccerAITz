@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>SoccerAITz · Fixture board · Offline illustration</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#122e29;--dark:#073b31;--green:#007452;--line:#dbe4df;--muted:#536962;--mist:#eef5f1;--mint:#d8f4e6;--lime:#c5f780;--amber:#915015;--sand:#fff0da}
+body{margin:0;background:#f2f5f3;color:var(--ink);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+button,input{font:inherit;color:inherit;cursor:pointer}
+button{background:none;border:0;padding:0;text-align:left}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #2798d7;outline-offset:2px}
+header{background:#062f29;color:white}
+.wrap{width:min(1200px,94%);margin:auto}
+.flex,.between,.brand,.fixture,.row{display:flex;align-items:center}
+.between{justify-content:space-between;gap:14px}
+header .wrap{min-height:64px}
+.brand{gap:11px;font-weight:750;font-size:21px;letter-spacing:-.8px}
+.brand span{color:var(--lime)}
+.badge,.pill,.num,.clock,.league,.cap{font-size:11px;font-weight:700;letter-spacing:.085em}
+.badge,.pill,.num,.clock,.league{display:inline-flex;align-items:center;justify-content:center}
+.badge{border-radius:5px;color:#e1f5d6;background:#204941;padding:7px 11px;letter-spacing:.025em}
+.mast{padding:25px 0 19px}
+h1,h2,h3,p{margin:0}
+h1{font-size:32px;letter-spacing:-1.3px;line-height:1.2}
+h2{font-size:17px;letter-spacing:-.35px}
+h3{font-size:16px;letter-spacing:-.3px}
+p,.muted,small{color:var(--muted)}
+.mast p{margin-top:4px}
+.date{display:flex;align-items:center;gap:8px;font-weight:600;font-size:13px;color:var(--muted)}
+.tabs{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:21px}
+.tabs button{font-weight:600;font-size:13px;border-radius:20px;padding:8px 14px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;gap:10px}
+.tabs button span{font-size:11px;color:var(--muted)}
+.tabs button:hover,.steps button:hover{border-color:var(--green)}
+.tabs button[aria-pressed=true]{background:var(--dark);color:white;border-color:var(--dark)}
+.tabs button[aria-pressed=true] span{color:var(--lime)}
+.layout{display:grid;grid-template-columns:minmax(385px, .79fr) minmax(0,1.21fr);gap:20px;align-items:start}
+.card{border:1px solid var(--line);background:white;border-radius:16px;overflow:hidden;box-shadow:0 2px 4px #103e3010}
+.top{padding:17px 18px 14px}
+.num{color:var(--green);background:var(--mist);border-radius:7px;padding:2px 6px;margin-left:4px;font-size:12px}
+label{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;cursor:pointer}
+input{margin:0;width:17px;height:17px;accent-color:var(--green)}
+.switch{appearance:none;position:relative;width:30px;height:18px;border-radius:10px;background:#92a49e}
+.switch:checked{background:var(--green)}
+.switch:before{content:"";position:absolute;left:3px;top:3px;background:white;width:12px;height:12px;border-radius:10px}
+.switch:checked:before{left:15px}
+.caption{font-size:12px;margin-top:6px}
+.row{position:relative;border-top:1px solid var(--line);padding:0 17px 0 19px;gap:15px}
+.row.chosen{background:#edf8f2;box-shadow:inset 4px 0 var(--green)}
+.row:hover{background:var(--mist)}
+.fixture{flex:1;gap:13px;padding:13px 0;min-width:0}
+.teams,.scores,.time{display:grid;gap:4px}
+.teams{font-size:14px;font-weight:600;min-width:0;flex:1}
+.team{display:flex;align-items:center;gap:9px}
+.crest{width:15px;height:17px;clip-path:polygon(0 0,50% 9%,100% 0,95% 66%,83% 83%,50% 100%,17% 83%,5% 66%);background:linear-gradient(130deg,var(--c) 0 38%,white 39% 50%,var(--c) 51%);display:inline-block;flex-shrink:0}
+.scores{font-weight:750;font-size:14px;text-align:center}
+.time{width:41px;text-align:center;align-self:center}
+.clock{color:var(--green);font-size:13px;letter-spacing:0}
+.league{font-size:10px;color:var(--muted)}
+.pill{padding:5px 9px;line-height:1.25;border-radius:6px;font-size:10px;letter-spacing:.055em;white-space:nowrap}
+.good{background:var(--mint);color:#006346}
+.neutral{background:#ecf0ef;color:#4a6059}
+.warn{background:var(--sand);color:var(--amber)}
+.fixture .pill{min-width:63px}
+.empty{padding:24px;text-align:center}
+.empty button,.link{font-size:13px;font-weight:650;color:var(--green);text-decoration:underline;text-underline-offset:3px}
+.empty button{margin-top:12px}
+.detail{scroll-margin-top:14px}
+.hero{padding:17px 23px 21px;color:#fff;background:var(--dark);position:relative;isolation:isolate}
+.pitch{position:absolute;inset:0;width:100%;height:100%;opacity:.085;z-index:-1}
+.cap{text-transform:uppercase;color:var(--muted)}
+.hero .cap{color:#b1d6ca}
+.hero .clock{color:var(--lime);gap:6px}
+.dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor}
+.match{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:center;margin:11px 0 17px}
+.match .team{font-size:20px;letter-spacing:-.5px;font-weight:650;justify-content:center;text-align:center}
+.match .crest{width:23px;height:27px}
+.match .team:last-child{flex-direction:row-reverse}
+.score{font-size:35px;font-weight:700;line-height:1.25;letter-spacing:-1px}
+.rule{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 17px;font-size:13px;border-top:1px solid #ffffff38;padding-top:13px;color:#d4e8e2}
+.rule b{color:var(--lime)}
+.inside{padding:20px 23px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:10px}
+.steps button{border:1px solid var(--line);border-radius:8px;font-weight:600;padding:10px 6px;text-align:center;font-size:12px}
+.steps button.active{background:#e5f5eb;color:var(--dark);border-color:var(--green)}
+.steps span{font-weight:700;color:var(--muted);margin-right:6px;font-size:11px}
+.signal{margin:23px 0 14px}
+.signal .pill{font-size:12px;padding:6px 11px}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.metric{background:#f4f7f5;border-radius:9px;padding:12px}
+.metric b{font-size:23px;display:block;letter-spacing:-.7px;line-height:1.4}
+.metric small{font-size:12px}
+.pos{color:var(--green)}
+.neg{color:var(--amber)}
+.note{padding:13px 14px;font-size:13px;border-radius:8px;line-height:1.55}
+.strip{border-top:1px solid var(--line);padding-top:14px;margin-top:16px;display:grid;gap:6px;font-size:13px}
+.strip p{font-size:13px}
+.strength{display:flex;gap:3px;height:7px;border-radius:5px;overflow:hidden;margin:9px 0}
+.strength i:nth-child(1){background:#08614b}
+.strength i:nth-child(2){background:#4abc91}
+.strength i:nth-child(3){background:#b5c9c0}
+.strength i:nth-child(4){background:#80948b}
+.dist{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;font-size:12px}
+.dist span{color:var(--muted)}
+.dist b{color:var(--ink);margin-left:5px}
+.held{border-top:1px solid var(--line);padding:15px 23px;background:#fafcfa;font-size:13px}
+.held p{margin-top:4px}
+footer{padding:16px 0 23px;color:var(--muted);font-size:12px}
+.mobile{display:none}
+@media(max-width:1050px){.match .team{font-size:17px;flex-direction:column!important}.metric{padding:9px}.metric b{font-size:20px}.dist b,.steps span{display:block;margin:0}.layout{gap:12px}.inside{padding:17px}.hero{padding:16px}.fixture{gap:9px}}
+@media(max-width:860px){.wrap{width:min(650px,94%)}.layout{display:flex;flex-direction:column}.card{width:100%}.mobile{display:block}.mast{padding:19px 0 15px}.tabs{gap:5px;margin-bottom:14px}.tabs button{font-size:12px;padding:7px 11px}.steps span{display:inline;margin-right:4px}.detail .mobile{margin:4px auto 14px}.fixture{padding:10px 0}.mast .date{display:none}}
+@media(max-width:500px){.wrap{width:94%}.brand{font-size:18px;gap:6px}.badge{font-size:10px;padding:6px 7px}.top{padding:14px}.row{gap:9px;padding:0 10px 0 13px}.teams{font-size:13px}.fixture{gap:8px}.team{gap:6px}.fixture .pill{min-width:55px;font-size:9px;padding:5px}.inside,.hero,.held{padding:14px}.match{gap:10px}.match .team{font-size:15px}.score{font-size:28px}.steps span{display:block;margin:0}.steps button{font-size:11px;padding:7px 2px}.rule{font-size:12px;gap:4px 10px}.metrics{grid-template-columns:repeat(2,1fr)}.metric{display:flex;align-items:center;justify-content:space-between;gap:2px}.metric b{font-size:18px}.metric small{font-size:11px}.dist{font-size:11px}.cap{font-size:10px}.signal{margin:16px 0 10px}h1{font-size:28px}.tabs button{gap:6px}.mast p{font-size:13px}.date{display:none}}
+@media(max-width:360px){.row .crest{display:none}.badge{font-size:9px}.teams{font-size:12px}.brand svg{width:24px}.metric{display:block}.time{width:34px}.steps,.dist{grid-template-columns:1fr 1fr}.between{gap:8px}}
+</style>
+</head>
+<body>
+<header><div class="wrap between">
+<div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#c5f780" stroke-width="2" aria-hidden="true"><rect x="2" y="3" width="28" height="26" rx="7"/><path d="M2 16h28M11 3v5h10V3M11 29v-5h10v5"/><circle cx="16" cy="16" r="4" fill="#073b31"/></svg><div>Soccer<span>AITz</span></div></div>
+<span class="badge">Illustration • synthetic data</span>
+</div></header>
+<main class="wrap">
+<div class="between mast"><div><h1>Fixture board</h1><p>Choose matches to watch. Select a fixture to inspect its signal.</p></div><div class="date"><svg width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><rect x="2" y="4" width="16" height="14" rx="3"/><path d="M2 9h16M6 2v5M14 2v5"/></svg>Today · Eastern time</div></div>
+<nav class="tabs" aria-label="Filter by competition" id="tabs"></nav>
+<div class="layout">
+<section class="card" id="list">
+<div class="top"><div class="between"><h2>Today’s fixtures <span class="num" id="count"></span></h2><label><input id="only" class="switch" type="checkbox" role="switch">Watching only</label></div><p class="caption" id="watchcount"></p></div>
+<div id="rows"></div>
+</section>
+<section class="card detail" id="detail" aria-label="Fixture details" tabindex="-1"></section>
+</div>
+<footer>Offline design study · All clubs, times, prices and probabilities are fictional. No live feeds, model runs or wager placement.</footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const leagues=['All fixtures','EPL','MLS','Champions League','Europa League','Conference League'];
+const fixtures=[
+[1,'Ashford Vale','Kingsmere','1','1','72′',true,'BET'],
+[2,'Bayline SC','Mesa North','0','1','63′',true,'PASS'],
+[1,'Millwick','Ridgefield','2','1','81′',true,'HOLD'],
+[3,'Porto Alba','Nordhaven','0','0','HT',true,'RESET'],
+[4,'Real Verdia','Union Solvik','–','–','3 pm',false,'SOON'],
+[5,'Westhavn','Alto Garda','–','–','4 pm',false,'SOON'],
+[2,'Harbor 91','River City','–','–','8 pm',false,'SOON']
+].map(([league,home,away,a,b,time,watch,status],id)=>({id,league,home,away,a,b,time,watch,status}));
+const colors=['#2f64b4','#d15a46','#17977c','#b96c1c','#734aaa','#2a849b','#d09321','#7785aa','#528650','#a15080','#4080ab','#b95646','#5364a3','#238476'];
+const labels=['Open price','Price moves','VAR review','Goal stands'];
+let filter=0,selected=0,step=0;
+function state(f){
+ if(f.id!==0)return f;
+ return {...f,time:['72′','73′','74′','75′'][step],status:['BET','PASS','VAR','RESET'][step],a:step===3?'2':'1'};
+}
+const badge=(status)=>'<span class="pill '+(status==='BET'?'good':(['VAR','RESET'].includes(status)?'warn':'neutral'))+'">'+status+'</span>';
+const team=(f,i)=>'<span class="team"><i class="crest" style="--c:'+colors[2*f.id+i]+'"></i>'+[f.home,f.away][i]+'</span>';
+function show(){
+ const visible=fixtures.filter(f=>(!filter||filter===f.league)&&(!$('only').checked||f.watch));
+ if(!visible.some(f=>f.id===selected))selected=visible[0]?.id??-1;
+ $('tabs').innerHTML=leagues.map((name,i)=>'<button data-tab="'+i+'" aria-pressed="'+(filter===i)+'">'+name+' <span>'+fixtures.filter(f=>(!i||f.league===i)&&(!$('only').checked||f.watch)).length+'</span></button>').join('');
+ $('count').textContent=visible.length;
+ $('watchcount').textContent=fixtures.filter(f=>f.watch).length+' of '+fixtures.length+' watched across all competitions';
+ $('rows').innerHTML=visible.map(state).map(f=>'<div class="row '+(selected===f.id?'chosen':'')+'"><input data-watch="'+f.id+'" type="checkbox" aria-label="Watch '+f.home+' and '+f.away+'" '+(f.id===2?'checked disabled title="Tracked while a position is open"':f.watch?'checked':'')+'><button class="fixture" data-id="'+f.id+'" aria-pressed="'+(selected===f.id)+'"><span class="time"><span class="clock">'+f.time+'</span><span class="league">'+['','EPL','MLS','UCL','UEL','UECL'][f.league]+'</span></span><span class="teams">'+team(f,0)+team(f,1)+'</span><span class="scores"><span>'+f.a+'</span><span>'+f.b+'</span></span>'+badge(!f.watch&&f.status!=='HOLD'?'OFF':f.status)+'</button></div>').join('')||'<div class="empty">No watched matches in this filter.<br><button data-clear>Show all in this competition</button></div>';
+ if(selected<0){$('detail').innerHTML='<p class="empty">Select a fixture to see its market and goal math.</p>';return}
+ const f=state(fixtures[selected]),primary=selected===0,held=selected===2;
+ const active=f.watch||held;
+ const math=primary?['Under 3.5',step===3?'0 more to win':'0 or 1 more to win',step===3?'1+ to lose':'2+ to lose']:selected===1?['Over 2.5','2+ more to win','0 or 1 to lose']:held?['Under 4.5','0 or 1 more to win','2+ to lose']:selected===3?['Over 1.5','2+ more to win','0 or 1 to lose']:null;
+ const eligible=active&&(primary&&step<2||selected===1);
+ const price=primary?(step===0?'−150':'−200'):'+140';
+ const p=primary?64:36,d=primary?(step===0?1+100/150:1.5):2.4;
+ const q=100/d,edge=p-q,ev=p*d-100;
+ const signed=x=>(x<0?'−':'+')+Math.abs(x).toFixed(1);
+ const passes=eligible&&ev>0;
+ let reason=!active?'Check the fixture to follow its example data.':primary?[
+ 'Model 64% beats the sample break-even. This example assumes all evidence and risk checks passed.',
+ 'The price moved to −200. The chance of winning is unchanged, but the new price removes the edge.',
+ 'VAR review in progress. The market is suspended and the earlier price is invalid.',
+ 'The goal stands. The previous quote is stale. Rebuild the forecast at 2–1 and wait for a reopened market.'
+ ][step]:[
+ '', 'Two more goals are needed. The model falls short of the offered price.',
+ 'The open ticket is tracked separately. No new price is available for another entry.',
+ 'Halftime reset. Recheck chance quality and substitutions between 50′ and 60′.',
+ 'Awaiting kickoff and confirmed lineups.','Awaiting kickoff and confirmed lineups.','Awaiting kickoff and confirmed lineups.'
+ ][selected];
+ const metric=(label,value,tone='')=>'<div class="metric"><small>'+label+'</small><b class="'+tone+'">'+value+'</b></div>';
+ const dist=primary?[24,40,23,13]:[32,32,22,14];
+ const tag=passes?'BET':'PASS';
+ const timing=eligible?'<p class="caption">Illustrative feed ages · Match 2 s · Price 1 s · Lineups confirmed</p>':primary&&active&&step>=2?'<p class="caption">'+(step===2?'Quote withdrawn · Awaiting review':'No verified price since goal · Prior window cleared')+'</p>':'';
+ $('detail').innerHTML='<div class="hero"><svg aria-hidden="true" class="pitch" viewBox="0 0 600 160" preserveAspectRatio="xMidYMid slice" fill="none" stroke="white" stroke-width="1.5"><circle cx="300" cy="80" r="58"/><path d="M300 0v160M0 10h74v140H0M600 10h-74v140h74M0 48h27v64H0M600 48h-27v64h27"/></svg><div class="between"><span class="cap">'+leagues[f.league]+' · '+(math?'Regulation':'Scheduled')+'</span><span class="clock"><i class="dot"></i>'+f.time+'</span></div><div class="match">'+team(f,0)+'<span class="score">'+(math?f.a+' – '+f.b:'vs')+'</span>'+team(f,1)+'</div><div class="rule">'+(math?'<b>'+math[0]+'</b><span>'+math[1]+'</span><span>'+math[2]+'</span><span>No push</span>':'No live total available')+'</div></div>'+
+ '<div class="inside">'+(primary&&active?'<div class="between"><span class="cap">Replay the market</span><small>Step '+(step+1)+' of 4</small></div><div class="steps">'+labels.map((l,i)=>'<button data-step="'+i+'" class="'+(i===step?'active':'')+'" aria-pressed="'+(i===step)+'"><span>0'+(i+1)+'</span>'+l+'</button>').join('')+'</div>':'<button class="link" data-demo>Open Ashford Vale replay</button>')+
+ '<div aria-live="polite"><div class="between signal"><h2>Entry signal</h2>'+badge(tag)+'</div><div class="metrics">'+metric('Model win',eligible?p.toFixed(1)+'%':'—')+metric('Book price',eligible?price:'—')+metric('Edge',eligible?signed(edge)+' pp':'—',eligible?passes?'pos':'neg':'')+metric('EV / stake',eligible?signed(ev)+'%':'—',eligible?passes?'pos':'neg':'')+'</div><div class="note '+(passes?'good':primary&&step>1&&active?'warn':'neutral')+'">'+(eligible?'<strong>Break-even '+q.toFixed(1)+'%.</strong> ':'')+reason+'</div></div>'+
+ (eligible?'<div class="strip"><div class="between"><h3>Additional goals</h3><small>Illustrative distribution</small></div><div class="strength" aria-hidden="true">'+dist.map(v=>'<i style="width:'+v+'%"></i>').join('')+'</div><div class="dist">'+dist.map((v,i)=>'<span>'+['None','1 goal','2 goals','3+ goals'][i]+' <b>'+v+'%</b></span>').join('')+'</div></div>':'')+
+ '<div class="strip"><div class="between"><span class="cap">Match state</span><span>'+(active?(primary?['Stable · low chaos','Stable · low chaos','Review pending','Post-goal reset'][step]:['','Cooling · low chaos','Cooling · low chaos','Recheck after restart','Pre-match','Pre-match','Pre-match'][selected]):'Watch off')+'</span></div><p>'+(active?(eligible?(primary?'Last 10 min · 0.12 combined xG · 2 shots · 0 big chances':'Last 10 min · 0.08 combined xG · 1 shot · 0 big chances'):held?'Last 10 min · 0.06 combined xG · 1 shot · 0 big chances':'Forecast withheld until the next verified checkpoint.') :'No new entry signals for this fixture.')+'</p>'+timing+'</div></div>'+
+ '<div class="held"><div class="between"><strong>Existing position</strong>'+(held?badge('HOLD'):'<span class="muted">No ticket</span>')+'</div>'+(held?'<p>Under 4.5 · 81% illustrative win probability vs 75% cashout break-even. Monitoring stays on while the sample ticket is open.</p>':'')+'</div><button class="mobile link" data-back>Back to fixtures</button>';
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const d=b.dataset;
+ if('back' in d){$('list').scrollIntoView();return}
+ if('tab' in d)filter=+d.tab;
+ if('id' in d)selected=+d.id;
+ if('step' in d)step=+d.step;
+ if('clear' in d)$('only').checked=false;
+ if('demo' in d){filter=0;step=0;selected=0;fixtures[0].watch=true}
+ show();
+ if('tab' in d||'step' in d){const key='tab' in d?'tab':'step';document.querySelector('[data-'+key+'="'+d[key]+'"]').focus({preventScroll:true})}
+ if('id' in d||'demo' in d){$('detail').focus({preventScroll:true});if(window.innerWidth<=860)$('detail').scrollIntoView()}
+});
+document.addEventListener('change',e=>{
+ const id=e.target.dataset.watch;
+ if(id!==undefined){fixtures[id].watch=e.target.checked;if(e.target.checked)selected=+id}
+ show();
+ if(id!==undefined)(document.querySelector('[data-watch="'+id+'"]')||$('only')).focus({preventScroll:true});
+});
+show();
+</script>
+</body>
+</html>

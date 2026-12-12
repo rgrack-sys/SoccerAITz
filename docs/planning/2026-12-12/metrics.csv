@@ -1,0 +1,127 @@
+group,field,source,use,grain,format_or_unit,definition_or_handling
+Identity,fixture_id,Registry,Gate,Fixture,stable key,Map each feed ID with provider and competition. Reject collisions or reversed teams.
+Identity,competition_id,Registry,Gate,Fixture,league and country or confederation,Use a season-specific profile for each competition and stage.
+Identity,season_stage_leg,Registry,Gate,Fixture,"season, round, leg","Separate regular season, groups, knockout and aggregate legs."
+Identity,kickoff_utc,Registry,Gate,Fixture,timestamp,Reconcile reschedules and local-day boundaries. Keep original kickoff.
+Identity,home_away_ids,Registry,Gate,Fixture,ordered team IDs,"Verify both names and aliases, venue and side. Match name alone is insufficient."
+Identity,provider_ids,Registry,Gate,Fixture,"fixture, team and competition IDs",Attach a mapping version and verification status per vendor.
+Identity,rules_version,Registry,Gate,Fixture,competition and book rules,"Resolve tie, qualification, playing time and settlement before pricing."
+Evidence,source,Adapter,Gate,Every update,"vendor, endpoint, schema",Capture adapter and definition versions including xG model if known.
+Evidence,event_id_revision,Adapter,Gate,Every update,"key, version and operation","Represent creation, correction, reversal and deletion separately."
+Evidence,source_sequence,Adapter,Gate,Every update,cursor or snapshot epoch,Detect duplicates and gaps. Use a verified snapshot when no cursor exists.
+Evidence,event_clock,Adapter,Gate,Every update,period plus minute and second,Keep vendor precision. Never make up seconds from the displayed minute.
+Evidence,occurred_at,Adapter,Gate,Every update,UTC timestamp if available,Independent onset time for measuring lag. Preserve unknown or bounded times.
+Evidence,published_at,Adapter,Gate,Every update,UTC timestamp if available,Distinguish provider creation from subsequent revision and delivery.
+Evidence,received_at,Adapter,Gate,Every update,UTC timestamp and arrival order,Enforce as-of replay. Separately track monotonic local durations.
+Evidence,source_health,Adapter,Gate,Every update,"heartbeat, gaps and last verified snapshot","Invalidate on disconnect, incomplete recovery or excessive clock skew."
+Evidence,completeness,Adapter,Gate,Every update,quality status and missing fields,Null differs from zero. Silence cannot certify no events.
+Evidence,state_version,Adapter,Gate,Every update,fixture revision and epoch,Invalidate older model output and quotes on material updates.
+Clock and score,home_goals,Match stream,Gate,Fixture state,confirmed goals,Match regulation scope. Mark pending reviews separately.
+Clock and score,away_goals,Match stream,Gate,Fixture state,confirmed goals,Recompute total and incentive after each confirmed change.
+Clock and score,phase,Match stream,Gate,Fixture state,period and status,"Track scheduled, first half, interval, second half, extra periods, shootout, suspension, final and abandonment."
+Clock and score,clock,Match stream,Gate,Fixture state,second or bounded minute,Advance only on reliable period data. Preserve clock running or stopped.
+Clock and score,stoppage_announced,Match stream,Gate,Fixture state,"minutes by period, nullable",Distinguish unannounced from zero. Reprice on change.
+Clock and score,extra_time_possible,Match stream,Gate,Fixture state,boolean by competition stage,Check aggregate and draw rules independently of book treatment.
+Clock and score,review_status,Match stream,Gate,Fixture state,"clear, pending, resolved or unknown","Block new entry on unresolved VAR, penalty, goal or dismissal."
+Clock and score,players_on_pitch,Match stream,Gate,Fixture state,count and IDs per team,"Include second yellow dismissals, injury exits and replacement timing."
+Lineup and context,starting_xi,Lineup and competition feeds,Gate,Team before kickoff and on change,confirmed player IDs and roles,"Require actual starters, keeper and confirmation time. Projected lineups remain provisional."
+Lineup and context,bench,Lineup and competition feeds,Gate,Team before kickoff and on change,available substitutes and positions,Evaluate attacking alternatives and remaining options.
+Lineup and context,active_xi,Lineup and competition feeds,Gate,Team before kickoff and on change,player IDs and roles,"Apply every substitution and dismissal once, reconcile full lineup on recovery."
+Lineup and context,formation,"Roster, standings and rules",Model,Team before kickoff and on change,shape and change time,Distinguish announced from observed changes. Flag uncertain inference.
+Lineup and context,absences_rotation,"Roster, standings and rules",Model,Team before kickoff and on change,missing starters and rotation,Compare with a time-valid usual XI. Avoid hindsight.
+Lineup and context,goalkeeper,"Roster, standings and rules",Model,Team before kickoff and on change,identity and performance prior,Treat a keeper injury or swap as material.
+Lineup and context,unit_strength,"Roster, standings and rules",Model,Team before kickoff and on change,"attacking, defensive, bench estimates",Compute as of kickoff from available participants. Record source and uncertainty.
+Lineup and context,form_strength,"Roster, standings and rules",Model,Team before kickoff and on change,opponent-adjusted recent team rates,Use prior matches only. Avoid automatic reputation or elite upgrades.
+Lineup and context,standings_incentives,"Roster, standings and rules",Model,Team before kickoff and on change,"points, goal difference and advancement","Compute qualification, relegation, draw acceptance and need to score."
+Lineup and context,aggregate_score,"Roster, standings and rules",Model,Team before kickoff and on change,earlier-leg goals,"Used for tactics and extra-time branches, never add to the present match total."
+Lineup and context,rest_fatigue,"Roster, standings and rules",Model,Team before kickoff and on change,"days of rest, congestion and minutes",Permit only time-valid player and match history.
+Environment,conditions,Optional context,Context,Fixture,"weather, venue, pitch, crowd",Record source and reliability. No automatic coefficient.
+Critical events,goal_status,Match stream,Gate,Event with team and players,"pending, confirmed, disallowed or reversed","Capture goal time, type and scorer. Link to the original attempt and recompute from corrected history."
+Critical events,red_card,Match stream,Gate,Event with team and players,"straight or second yellow, player, time",Confirm recipient and on-field impact. Rebuild numeric strength.
+Critical events,penalty_status,Match stream,Gate,Event with team and players,"review, awarded, taken, converted, missed or rescinded","Separate live penalty and shootout. Link goal and shot, avoid double counting."
+Critical events,var,Match stream,Gate,Event with team and players,"review type, start, result and end",Hold entries until resolved and current quote verified.
+Critical events,substitution,Match stream,Gate,Event with team and players,"in, out, role, cluster and time",Detect attacking or defensive shifts and triple substitutions immediately.
+Critical events,keeper_injury,Match stream,Gate,Event with team and players,"status, identity and time",Stop old signal and reassess role and cover.
+Other events,injury_delay,Match stream,Model,Event,"injury, interruption, restart and length",Inform effective time and tactical state.
+Other events,yellow_card,Match stream,Model,Event,player and timestamp,Track risk and discipline without duplicating a second-yellow dismissal.
+Other events,shape_change,Match stream,Model,Event,formation and tactical change,"Record verified, inferred or unknown. Re-evaluate on material changes."
+Chance quality,shots,Match stream,Model,Team per event and cumulative snapshot,count with attempt IDs,Track outcome and event time. Snapshot deltas alone can conceal corrections.
+Chance quality,shots_on_target,Match stream,Model,Team per event and cumulative snapshot,count,Keep provider definition and relation to shot IDs.
+Chance quality,shot_xg,Match stream,Model,Team per event and cumulative snapshot,expected goals per attempt,Preferred. Attach late enrichment to the original shot. Keep missing pending.
+Chance quality,team_xg,Match stream,Model,Team per event and cumulative snapshot,cumulative expected goals,"Preserve unrounded value, timestamp and provider. A revision does not create a shot."
+Chance quality,penalty_xg,Match stream,Model,Team per event and cumulative snapshot,xG component,Isolate penalties when supplied. Never subtract a guessed constant.
+Chance quality,big_chances,Match stream,Model,Team per event and cumulative snapshot,count with event IDs,Keep vendor definition. Avoid counting the same sequence as independent threats.
+Chance quality,keeper_saves,Match stream,Model,Team per event and cumulative snapshot,count per defending keeper,Attribute saves forced to opposing attack. Link attempts and flag exceptional saves.
+Chance quality,woodwork,Match stream,Model,Team per event and cumulative snapshot,shot outcome,Map to the same attempt. Does not add a goal.
+Chance quality,shot_location,Match stream,Model,Team per event and cumulative snapshot,zone or coordinates and play type,"Normalize pitch direction. Separate open play, dead ball and penalty."
+Territory,corners,Match stream,Context,Team per event or snapshot,count,"Record clusters and outcomes, never infer chance quality from volume alone."
+Territory,box_entries,Match stream,Context,Team per event or snapshot,count,Use stable definition or identify a derived proxy.
+Territory,dangerous_attacks,Match stream,Context,Team per event or snapshot,count,Vendor-defined. Do not splice providers without validation.
+Territory,field_tilt,Match stream,Context,Team per event or snapshot,share of attacking territory,"Keep denominator, zone and window explicit."
+Territory,possession,Match stream,Context,Team per event or snapshot,percent,Use interval data for shifts. Do not subtract cumulative percentages as interval shares.
+Territory,passes,Match stream,Context,Team per event or snapshot,attempts and completions,Record volume and direction where available.
+Territory,fouls,Match stream,Context,Team per event or snapshot,count and location,"Context for interruptions, restarts and cards."
+Territory,free_kicks,Match stream,Context,Team per event or snapshot,count and zone,Identify dangerous set pieces when location exists.
+Territory,attacking_sequences,Match stream,Context,Team per event or snapshot,"linked attacks, transitions and counters",Identify repeated pressure vs one isolated sequence.
+Territory,press_and_line,Match stream,Context,Team per event or snapshot,"pressing, height and structure",Supply only from defensible event or tracking evidence.
+Territory,visual_report,Match stream,Context,Team per event or snapshot,timestamped human note and delay,Label as subjective. No independent entry authority.
+Odds,sportsbook,Odds stream,Gate,"Book, fixture and selection","operator, state or region and feed book ID",Verify the book variant against the user interface. Never pool prices.
+Odds,market_key,Odds stream,Gate,"Book, fixture and selection","market ID, period, type and scope","Full-match combined totals only for initial release. Avoid team, remainder, half and extra-time markets."
+Odds,settlement_scope,Odds stream,Gate,"Book, fixture and selection","regulation, extra time, shootout treatment",Use explicit book rule version. No assumption from competition label.
+Odds,selection_id,Odds stream,Gate,"Book, fixture and selection",stable vendor selection ID,"Retire a removed selection, never carry a line forward after delisting."
+Odds,line,Odds stream,Gate,"Book, fixture and selection","goals, exact decimal",Evaluate available half lines from 0.5 to 8.5. Exclude other increments in pilot.
+Odds,side,Odds stream,Gate,"Book, fixture and selection",OVER or UNDER,Use both sides at the same line for a margin-free reference.
+Odds,price,Odds stream,Gate,"Book, fixture and selection",American and decimal odds,Store original precision and format. Validate conversions before display rounding.
+Odds,market_state,Odds stream,Gate,"Book, fixture and selection","open, suspended, closed, removed or unknown",Only active verified offers can qualify.
+Odds,quote_time,Odds stream,Gate,"Book, fixture and selection","changed, verified and received UTC",Separate time of price change from last positive observation of this offer.
+Odds,quote_version,Odds stream,Gate,"Book, fixture and selection",book cursor and linked match state,Bind to score and phase if supplied. Require renewed confirmation after interruption.
+Odds,limits,Odds stream,Context,Book per line,"minimum, maximum or unknown",A vendor limit is indicative. Only an accepted amount establishes exposure.
+Odds,market_movement,Odds stream,Context,Book per line,line or price deltas over time,A price change can withdraw a signal. Do not infer book liability.
+Derived state,current_goals,Engine,Derived,Team and fixture at decision,home plus away in scope,Run goal math before interpretation. Check if threshold already crossed.
+Derived state,goals_to_win_lose,Engine,Derived,Team and fixture at decision,exact count or ranges,Include push and partial status for future markets. Keep crossing distinct from settlement.
+Derived state,effective_time,Engine,Derived,Team and fixture at decision,remaining seconds distribution,"Combine clock, expected stoppage, announced minimum, delays and conditional extra time."
+Derived state,score_state,Engine,Derived,Team and fixture at decision,lead size and response,"Track lead protection, attack for more and demonstrated trailing threat."
+Derived state,combined_xg,Engine,Derived,Team and fixture at decision,sum of team values,Use aligned observations only.
+Derived state,xg_per_shot,Engine,Derived,Team and fixture at decision,xG per attempt,Use compatible numerator and denominator. Null for zero shots.
+Derived state,non_penalty_xg,Engine,Derived,Team and fixture at decision,team xG minus identified penalty component,Prevent a single penalty from mimicking repeatable attack.
+Derived state,recent_changes,Engine,Derived,Team and fixture at decision,counts and rates over 5 and 10 match minutes,"For xG, shots, shots on target, big chances, saves, corners, box entries and dangerous attacks. Preserve usable exposure."
+Derived state,pressure_shift,Engine,Derived,Team and fixture at decision,window comparisons,Use possession and territory shifts with quality evidence. Exclude feed revisions from new actions.
+Derived state,pressure,Engine,Derived,Team and fixture at decision,level and explanation per team,Optional v4.3 scale 0–10. Distinct from decision confidence.
+Derived state,momentum,Engine,Derived,Team and fixture at decision,direction of current pressure,"Heating, stable, cooling, collapsing or explosion with evidence."
+Derived state,persistence,Engine,Derived,Team and fixture at decision,advantage over checkpoints,"Persistent-strong, persistent-weak, decaying or reversed. Unknown on inadequate data."
+Derived state,reset_epoch,Engine,Derived,Team and fixture at decision,type and elapsed time since reset,"Goal, interval, red, tactical change. Rebuild window and track one-goal Under risk."
+Derived state,archetype,Engine,Derived,Team and fixture at decision,match category,"Low event, controlled dominance, one-sided assault, open transitions or chaos."
+Derived state,chaos,Engine,Derived,Team and fixture at decision,"low, medium or high and evidence","Track transition and chance clusters, defensive errors, cards and time. Separate volatility from pace."
+Derived state,tail_path,Engine,Derived,Team and fixture at decision,specific failure sequence,Include the possibility that a single side scores all goals required.
+Probability,model_run,Engine,Derived,Decision and forecast horizon,"version, training cutoff, input IDs, seed and draw count","Record calibration scope, eligibility and simulation status."
+Probability,remaining_goal_rates,Engine,Derived,Decision and forecast horizon,conditional team intensities and expected goals,Adjust for time and state. Use only qualified competition profiles.
+Probability,remaining_pmf,Engine,Derived,Decision and forecast horizon,full probability mass by remaining goal count,"Show 0, 1, 2, 3+ and required exact tails. Retain enough bins to value 8.5."
+Probability,final_distribution,Engine,Derived,Decision and forecast horizon,score pairs and totals,Separate regulation and conditional extra time.
+Probability,win_probability,Engine,Derived,Decision and forecast horizon,probability by side and line,"Store uncertainty, calibration support and simulation error separately."
+Probability,market_probability,Engine,Derived,Decision and forecast horizon,break-even and paired no-vig probability,"Pair the same book, line, scope and state only."
+Probability,fair_price,Engine,Derived,Decision and forecast horizon,decimal and American,Compute from full-precision model probability.
+Probability,edge_pp,Engine,Derived,Decision and forecast horizon,percentage points,Compare model probability with actual offer break-even.
+Probability,expected_value,Engine,Derived,Decision and forecast horizon,net expected profit per unit,Store gross offer EV and conservative EV after applicable frictions.
+Probability,price_floor,Engine,Derived,Decision and forecast horizon,minimum acceptable decimal odds,Derive from approved uncertainty and cost policy. Unset policy prevents a live BET.
+Probability,ranked_markets,Engine,Derived,Decision and forecast horizon,"preferred, alternate or no play",Avoid double counting correlated adjacent totals.
+Decision,recommendation,Journal,Audit,Decision version,entry or position decision and reason,"Keep separate records. Include supporting facts, blockers, confidence, expiry and next trigger."
+Decision,attention_priority,Journal,Audit,Decision version,"risk, price change or approaching threshold",Rank the two most urgent fixtures without a minimum bet count.
+Decision,alert_lifecycle,Journal,Audit,Decision version,"sent, seen, invalidated, duplicate or failed",Track acknowledgement and elapsed time. Stop stale notifications.
+Decision,candidate_trace,Journal,Audit,Decision version,"input versions, evidence cutoff, rules and decision time","Include rejected, expired and shadow-only opportunities."
+Position,submission,Human and book confirmation,Ticket,Actual ticket or submission,"user action, timestamps and displayed terms","Track skipped, attempted, declined, accepted, expired and unknown outcomes."
+Position,ticket_reference,Human and book confirmation,Ticket,Actual ticket or submission,private unique ID and confirmation,Match book receipt before counting a bet. Reconcile unknowns before retry.
+Position,accepted_terms,Human and book confirmation,Ticket,Actual ticket or submission,"line, side, period, price, stake and gross return",Freeze actual fill and any difference from the original signal.
+Position,risk_budget,Human and book confirmation,Ticket,Actual ticket or submission,"bankroll, open exposure, limits and loss stops","Include correlated positions, time limits and oversize warning. Keep private."
+Position,cashout,Human and book confirmation,Ticket,Actual ticket or submission,"offer, timestamp, expiry and amount accepted",A quote does not close a ticket. Record partial closures and remaining return.
+Position,hedge,Human and book confirmation,Ticket,Actual ticket or submission,"opposite terms, liquidity and net payoff by scenario",Compare with hold and available cashout after incremental cost.
+Position,override,Human and book confirmation,Ticket,Actual ticket or submission,"owner decision, reason and time",Freeze before result. Never rewrite the model call.
+Position,book_settlement,Human and book confirmation,Ticket,Actual ticket or submission,"won, lost, push, void, corrected or partial","Record credited return, fees, settlement time and revision. Reconcile against statement."
+Evaluation,latency,Journal,Audit,"Fixture, quote and cohort","observed event, publication, ingest, model, display, human and acceptance gaps",Report median and 95th and 99th percentiles. Unknown timing stays unknown.
+Evaluation,price_survival,Journal,Audit,"Fixture, quote and cohort",duration and eligibility at delayed checkpoints,"Record suspension, removal or worse price. Count each distinct opportunity once."
+Evaluation,fillable_share,Journal,Audit,"Fixture, quote and cohort",surviving opportunities divided by distinct signals,"Separate visible, attempted, accepted and unverified states."
+Evaluation,forecast_quality,Journal,Audit,"Fixture, quote and cohort","Brier score, log loss, reliability and tails",Evaluate in chronological holdouts by competition and match state.
+Evaluation,realized_result,Journal,Audit,"Fixture, quote and cohort",credited proceeds less all stakes and fees,"Keep actual, hypothetical, override and cashout outcomes apart."
+Evaluation,operating_cost,Journal,Audit,"Fixture, quote and cohort","monthly feed, infrastructure and service costs",Compare with realistic expected dollars and realized profit over consistent periods.
+Research,psychological_context,Research journal,Disabled,Fixture and pairing,predefined rivalry and historical narrative flags,Rule 29. Track roster overlap and observed response. No live coefficient.
+Research,elite_switch,Research journal,Disabled,Fixture and pairing,"historical status, current capacity and observed dominance",Issue 3. No automatic brand or elite adjustment.
+Research,knockout_response,Research journal,Disabled,Fixture and pairing,draw survival or attack hypothesis,Test against stage-specific controls. No automatic chaos boost.
