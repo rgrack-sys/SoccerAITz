@@ -1,0 +1,1 @@
+match_id,event_id,source_utc,received_utc,clock,score,event,action_state,offer_cents,request_id,accepted_cents,credit_cents,cost_cents,home_xg,away_xg,home_shots,away_shots,home_big_chances,away_big_chances,pressure,observer_note,broadcast_lag_s,source_ref

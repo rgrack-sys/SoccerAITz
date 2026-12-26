@@ -1,0 +1,15 @@
+match_id,seq,clock,score,event,offer_cents,source,note
+EPL-20261226-HUL-LIV,1,68,1-1,pass,,1000028330.png,Entry decision in chat at -290
+EPL-20261226-HUL-LIV,2,69,1-1,ticket,,1000028331.png,User confirmed USD 10 under 3.5 at -290 payout USD 13.45
+EPL-20261226-HUL-LIV,3,69,1-1,display,920,1000028331.png,First observed offer
+EPL-20261226-HUL-LIV,4,73,1-1,display,988,1000028332.png,
+EPL-20261226-HUL-LIV,5,81,1-1,display,1142,Screenshot_20261226-141011.png,First observation above 10 percent
+EPL-20261226-HUL-LIV,6,83,1-1,display,1192,1000028336.png,Same minute repeat excluded
+EPL-20261226-HUL-LIV,7,84,1-1,display,1225,1000028337.png,
+EPL-20261226-HUL-LIV,8,87,1-1,display,1267,1000028338.png,
+EPL-20261226-HUL-LIV,9,89,1-1,display,1267,1000028340.png,
+EPL-20261226-HUL-LIV,10,90+1,1-1,display,1293,1000028341.png,Last screenshot with offer
+EPL-20261226-HUL-LIV,11,,1-1,display,1333,user,Briefly displayed before lock. Exact time and actionability unknown
+EPL-20261226-HUL-LIV,12,90+3,1-1,locked,,1000028343.png,First observed unavailable
+EPL-20261226-HUL-LIV,13,90+5:26,1-1,live,,1000028344.png,Five minutes announced per user
+EPL-20261226-HUL-LIV,14,FT,1-1,final,,user,Final whistle reported. Account settlement unverified
