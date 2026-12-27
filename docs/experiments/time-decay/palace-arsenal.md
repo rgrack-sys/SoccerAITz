@@ -16,10 +16,13 @@ The halftime model decision was PASS. The user independently entered a $50 FanDu
 | 75′ | 0–1 | $52.26 | +4.52% |
 | 77′ | 0–1 | $54.96 | +9.92% |
 | 82′ | 1–1 | $35.89 | −28.22% |
+| 90′ | 1–1 | $50.70 | +1.40% |
 
 At 73′ the observer believed Arsenal could protect the lead and Palace threatened little. Between 72:48 and 80:26 Arsenal added 0.53 xG and two big chances. Palace equalized while its displayed xG stayed at 0.31. The snapshots cannot isolate the timing of those chances, the cause of the equalizer or the book’s pricing rationale.
 
-The user reported intending to exit shortly before the equalizer. No submission, rejection or acceptance was documented. There is no evidence the user deliberately waited for four cents. The last screenshot shows an open ticket. Final score, hold outcome and credit remain unknown in this record.
+The user reported intending to exit shortly before the equalizer. No submission, rejection or acceptance was documented. There is no evidence the user deliberately waited for four cents. The user later reported holding due to distraction. Classify this as an unintentional hold, separate from a deliberate HOLD, a rejected request or a sportsbook lock. The exact period of distraction is unknown.
+
+The 90′ offer recovered $14.81 from 82′ and remained $4.26 below the 77′ offer. The ticket was open. The separate 90+0:48 stats show 1–1 and 0.44 vs 1.49 xG. The clocks cannot be synchronized to the second. Final score, hold outcome and credit remain unknown in this record.
 
 ## Paired pilot replay
 
@@ -28,7 +31,7 @@ Every threshold uses the first qualifying display in evidence order, with the re
 | Pilot | 8% minimum | 9% minimum | 10% minimum | First observed qualifying display |
 |---|---:|---:|---:|---|
 | Hull–Liverpool, $10 Under 3.5 | $10.80 | $10.90 | $11.00 | All three at 81′ for $11.42 (+14.20%) |
-| Palace–Arsenal, $50 Under 2.5 | $54.00 | $54.50 | $55.00 | 8% and 9% at 77′ for $54.96 (+9.92%). 10% unobserved through 82′ |
+| Palace–Arsenal, $50 Under 2.5 | $54.00 | $54.50 | $55.00 | 8% and 9% at 77′ for $54.96 (+9.92%). 10% unobserved through 90′ |
 
 The same offer satisfied 8% and 9% in both games. On a $50 stake, an offer from $54.00 through $54.49 would distinguish them if observed before either policy exited. The two matches had different entry windows, scores and lines. Both are retrospective pilots excluded from validation. Neither provides paired actionable samples 15–20 seconds apart. All six delayed outcomes are unknown. Hull finished 1–1 by user report, which implies $13.45 gross for holding under ordinary settlement. Credit is unverified.
 
