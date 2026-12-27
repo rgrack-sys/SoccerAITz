@@ -18,6 +18,9 @@ The halftime model decision was PASS. The user independently entered a $50 FanDu
 | 82′ | 1–1 | $35.89 | −28.22% |
 | 90′ | 1–1 | $50.70 | +1.40% |
 | 90+3′ | 1–1 | $58.94 | +17.88% |
+| 90+4′ | 1–1 | Unavailable | — |
+
+At 90+4′ the ticket remained open. Both the preceding $58.94 display and this lock show 3:51 on the phone. Minute labels cannot establish how long the offer was actionable or why it disappeared. Both pilots now show a stoppage-time lock following an above-target display. Neither documents a rejected submission.
 
 At 73′ the observer believed Arsenal could protect the lead and Palace threatened little. Between 72:48 and 80:26 Arsenal added 0.53 xG and two big chances. Palace equalized while its displayed xG stayed at 0.31. The snapshots cannot isolate the timing of those chances, the cause of the equalizer or the book’s pricing rationale.
 
