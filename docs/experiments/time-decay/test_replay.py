@@ -54,6 +54,14 @@ class ReplayTests(unittest.TestCase):
         self.assertIsNone(list(replay(palace, events[:14]))[-1][4])
         self.assertEqual(list(replay(palace, events))[-1][3:6], ("90+3", 5894, 894))
 
+    def test_finished_ticket_does_not_imply_exit(self):
+        palace = read(ROOT / "pilots.csv")[1]
+        events = read(ROOT / palace["file"])
+        final = next(row for row in events if row["event"] == "final")
+        self.assertEqual(final["score"], "1-1")
+        self.assertEqual(int(palace["payout_cents"]) - int(palace["stake_cents"]), 1471)
+        self.assertEqual(list(replay(palace, events)), list(replay(palace, events[:18])))
+
     def test_report_matches_saved_results(self):
         output = io.StringIO()
         report(ROOT / "pilots.csv", output)
