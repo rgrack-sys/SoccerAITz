@@ -17,6 +17,7 @@ The halftime model decision was PASS. The user independently entered a $50 FanDu
 | 77′ | 0–1 | $54.96 | +9.92% |
 | 82′ | 1–1 | $35.89 | −28.22% |
 | 90′ | 1–1 | $50.70 | +1.40% |
+| 90+3′ | 1–1 | $58.94 | +17.88% |
 
 At 73′ the observer believed Arsenal could protect the lead and Palace threatened little. Between 72:48 and 80:26 Arsenal added 0.53 xG and two big chances. Palace equalized while its displayed xG stayed at 0.31. The snapshots cannot isolate the timing of those chances, the cause of the equalizer or the book’s pricing rationale.
 
@@ -31,7 +32,9 @@ Every threshold uses the first qualifying display in evidence order, with the re
 | Pilot | 8% minimum | 9% minimum | 10% minimum | First observed qualifying display |
 |---|---:|---:|---:|---|
 | Hull–Liverpool, $10 Under 3.5 | $10.80 | $10.90 | $11.00 | All three at 81′ for $11.42 (+14.20%) |
-| Palace–Arsenal, $50 Under 2.5 | $54.00 | $54.50 | $55.00 | 8% and 9% at 77′ for $54.96 (+9.92%). 10% unobserved through 90′ |
+| Palace–Arsenal, $50 Under 2.5 | $54.00 | $54.50 | $55.00 | 8% and 9% at 77′ for $54.96 (+9.92%). 10% at 90+3′ for $58.94 (+17.88%) |
+
+All three targets appeared in both pilots. For Palace the first recorded 10% quote came about 16 match minutes after the lower targets and was $3.98 higher. In between, the offer fell $19.07 to the lowest observed after 77′. The actual crossing time is unknown. At 90+3:37 shots and xG were unchanged from 90+0:48. The observer described the exercise as experimental at this point. No exit is confirmed.
 
 The same offer satisfied 8% and 9% in both games. On a $50 stake, an offer from $54.00 through $54.49 would distinguish them if observed before either policy exited. The two matches had different entry windows, scores and lines. Both are retrospective pilots excluded from validation. Neither provides paired actionable samples 15–20 seconds apart. All six delayed outcomes are unknown. Hull finished 1–1 by user report, which implies $13.45 gross for holding under ordinary settlement. Credit is unverified.
 

@@ -43,10 +43,16 @@ class ReplayTests(unittest.TestCase):
     def test_actual_pilots(self):
         hull, palace = read(ROOT / "pilots.csv")
         for case, expected, clock in [(hull, [1142]*3, "81"),
-                                      (palace, [5496, 5496, None], "77")]:
+                                      (palace, [5496, 5496, 5894], "77")]:
             rows = list(replay(case, read(ROOT / case["file"])))
             self.assertEqual([r[4] for r in rows], expected)
             self.assertEqual(rows[0][3], clock)
+
+    def test_palace_first_ten_percent_after_recovery(self):
+        palace = read(ROOT / "pilots.csv")[1]
+        events = read(ROOT / palace["file"])
+        self.assertIsNone(list(replay(palace, events[:14]))[-1][4])
+        self.assertEqual(list(replay(palace, events))[-1][3:6], ("90+3", 5894, 894))
 
     def test_report_matches_saved_results(self):
         output = io.StringIO()
