@@ -1,0 +1,39 @@
+# TD-002 · Crystal Palace v Arsenal · 27 December 2026
+
+[Protocol](README.md) · [Evidence](palace-arsenal.csv) · [Hull pilot](hull-liverpool.md) · [Six replay results](results.csv)
+
+At 77′ the displayed $54.96 exceeded both lower thresholds. The next captured offer at 82′ was $35.89. The offer fell $19.07 across the equalizer. Neither amount establishes a realized return.
+
+## Decision record
+
+The halftime model decision was PASS. The user independently entered a $50 FanDuel full-match Under 2.5 at −340 with $64.71 gross payout. At 0–0 the third additional goal would lose the ticket. At 0–1 two more would lose it. At 1–1 one more would lose it.
+
+| Clock | Score | Display | Return if accepted |
+|---|---|---:|---:|
+| HT | 0–0 | $45.28 | −9.44% |
+| 70′ | 0–1 | $47.55 | −4.90% |
+| 73′ | 0–1 | $51.24 | +2.48% |
+| 75′ | 0–1 | $52.26 | +4.52% |
+| 77′ | 0–1 | $54.96 | +9.92% |
+| 82′ | 1–1 | $35.89 | −28.22% |
+
+At 73′ the observer believed Arsenal could protect the lead and Palace threatened little. Between 72:48 and 80:26 Arsenal added 0.53 xG and two big chances. Palace equalized while its displayed xG stayed at 0.31. The snapshots cannot isolate the timing of those chances, the cause of the equalizer or the book’s pricing rationale.
+
+The user reported intending to exit shortly before the equalizer. No submission, rejection or acceptance was documented. There is no evidence the user deliberately waited for four cents. The last screenshot shows an open ticket. Final score, hold outcome and credit remain unknown in this record.
+
+## Paired pilot replay
+
+Every threshold uses the first qualifying display in evidence order, with the required amount rounded up to a whole cent. The amount shown can exceed the threshold. A missing observation says nothing about offers between screenshots.
+
+| Pilot | 8% minimum | 9% minimum | 10% minimum | First observed qualifying display |
+|---|---:|---:|---:|---|
+| Hull–Liverpool, $10 Under 3.5 | $10.80 | $10.90 | $11.00 | All three at 81′ for $11.42 (+14.20%) |
+| Palace–Arsenal, $50 Under 2.5 | $54.00 | $54.50 | $55.00 | 8% and 9% at 77′ for $54.96 (+9.92%). 10% unobserved through 82′ |
+
+The same offer satisfied 8% and 9% in both games. On a $50 stake, an offer from $54.00 through $54.49 would distinguish them if observed before either policy exited. The two matches had different entry windows, scores and lines. Both are retrospective pilots excluded from validation. Neither provides paired actionable samples 15–20 seconds apart. All six delayed outcomes are unknown. Hull finished 1–1 by user report, which implies $13.45 gross for holding under ordinary settlement. Credit is unverified.
+
+## Repeat the comparison
+
+From this directory run `python3 replay.py` and `python3 -m unittest -v test_replay`. Append one row per independent Under ticket to [pilots.csv](pilots.csv) with its ordered evidence file in the same format. Use positive integer cents and unique IDs. Keep private receipts outside the public repository. The script measures displayed thresholds only. Delayed execution is explicitly unknown for this sparse format.
+
+For prospective testing retain TD-01’s 10% primary target and replay 8% and 9% as prespecified secondary comparisons on each identical eligible path. Keep halftime 0–0 Under 2.5 in a separate cohort with its own frozen entry criteria. Apply the protocol’s same delay, cancellation, hold fallback, costs, missing-data bounds and PASS baseline to each target. Record consecutive fresh offers every 15 seconds, including locks and event changes. Compare paired net returns and count matches where the first eligible quotes differ. Preserve failed attempts and stop using personalized offers after accepted exits. Require fresh validation before changing policy. No live execution or canon changes.

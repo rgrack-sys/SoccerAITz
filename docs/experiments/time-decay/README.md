@@ -1,5 +1,7 @@
 # TD-01 · Can a 10% cashout target beat holding?
 
+[Paired 8%, 9% and 10% display replay and Palace–Arsenal case](palace-arsenal.md) · [Results](results.csv)
+
 **Proposed protocol v1 · 26 December 2026 · No prospective results.** [Hull–Liverpool pilot](hull-liverpool.md) · [Pilot evidence](hull-liverpool.csv) · [Match register](matches.csv) · [Event log](events.csv) · [Working canon](../../../canonical/unified_soccer_simulator_working_canon_2026-12-12.md)
 
 Test whether the first feasible full cashout at 110% of stake improves average net return versus both holding the same ticket and passing. Track how often a price appears, survives a delay and actually settles. A high target hit rate alone cannot establish profitability.

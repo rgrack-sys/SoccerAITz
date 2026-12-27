@@ -1,0 +1,12 @@
+match_id,seq,clock,score,event,offer_cents,source,note
+EPL-20261227-CRY-ARS,1,HT,0-0,pass,,1000028361.png,Chat decision PASS pending second half
+EPL-20261227-CRY-ARS,2,HT,0-0,ticket,,1000028362.png,Under 2.5 at -340 USD 50 payout USD 64.71
+EPL-20261227-CRY-ARS,3,HT,0-0,display,4528,1000028362.png,
+EPL-20261227-CRY-ARS,4,70,0-1,display,4755,1000028363.png,
+EPL-20261227-CRY-ARS,5,72:48,0-1,live,,1000028364.png,xG 0.31 vs 0.88 and big chances 0 vs 2
+EPL-20261227-CRY-ARS,6,73,0-1,display,5124,1000028366.png,Observer thought Arsenal could protect lead and Palace posed little threat
+EPL-20261227-CRY-ARS,7,75,0-1,display,5226,1000028367.png,
+EPL-20261227-CRY-ARS,8,77,0-1,display,5496,1000028368.png,Last captured offer before equalizer
+EPL-20261227-CRY-ARS,9,80:26,1-1,live,,1000028369.png,xG 0.31 vs 1.41 and big chances 0 vs 4
+EPL-20261227-CRY-ARS,10,,1-1,intent,,user,Retrospective report of imminent exit before equalizer. Exact time unknown
+EPL-20261227-CRY-ARS,11,82,1-1,display,3589,1000028370.png,Ticket still open
